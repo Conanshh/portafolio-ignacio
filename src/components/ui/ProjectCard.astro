@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[]; // Aquí le decimos que es un arreglo de textos
+  link?: string;   // El signo ? significa que es opcional
+  variant: "large" | "small";
+  isPrivate?: boolean;
+}
+
+const { title, description, tags, link, variant, isPrivate = false } = Astro.props;
+const isLarge = variant === "large";
+---
+<article class:list={[
+  "group relative flex flex-col rounded-3xl overflow-hidden border transition-all duration-200 ease-out will-change-transform hover:-translate-y-2",
+  isLarge ? "md:col-span-2 md:row-span-2 min-h-[500px] bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-xl" 
+          : "p-8 bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl"
+]}>
+  {isLarge && (
+    <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] group-hover:opacity-10 transition-opacity duration-300 font-mono text-[10px] p-4 overflow-hidden pointer-events-none select-none">
+       {Array(20).fill("await db.deploy(); console.log('system_online'); ")}
+    </div>
+  )}
+  <div class:list={["relative z-10 flex flex-col h-full", isLarge ? "p-8 md:p-12 justify-end bg-gradient-to-t from-white via-white/90 to-transparent dark:from-black dark:via-black/80 to-transparent" : "justify-between"]}>
+    <div>
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.map(tag => (
+          <span class="px-2 py-1 rounded text-[9px] font-bold uppercase bg-[#137fec]/10 text-[#137fec] border border-[#137fec]/20">{tag}</span>
+        ))}
+      </div>
+      <h3 class:list={["font-black mb-3 group-hover:text-[#137fec] transition-colors", isLarge ? "text-3xl md:text-5xl" : "text-xl"]}>{title}</h3>
+      <p class:list={["text-slate-600 dark:text-slate-400", isLarge ? "text-base md:text-lg max-w-xl mb-8" : "text-sm mb-6"]}>{description}</p>
+    </div>
+    <div class="mt-auto">
+      {isPrivate ? (
+        <span class="flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase"><span class="material-symbols-outlined text-sm">lock</span> Acceso Privado</span>
+      ) : (
+        <a href={link} class="text-[#137fec] text-[10px] font-bold uppercase flex items-center gap-2">Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+      )}
+    </div>
+  </div>
+</article>

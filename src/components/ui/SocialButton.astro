@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  ariaLabel: string;
+  title?: string;
+}
+const { href, ariaLabel, title } = Astro.props;
+---
+<a 
+  href={href} 
+  target="_blank" 
+  aria-label={ariaLabel} 
+  title={title}
+  class="w-14 h-14 flex items-center justify-center rounded-2xl border border-slate-200 dark:border-[#252525] bg-white dark:bg-[#141414] text-slate-400 hover:text-[#137fec] hover:border-[#137fec] transition-all hover:scale-110 active:scale-95 group will-change-transform shadow-sm hover:shadow-lg"
+>
+  <slot /> </a>
