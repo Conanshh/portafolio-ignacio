@@ -1,0 +1,95 @@
+---
+import SkillItem from '../ui/SkilItem.astro';
+
+// Importación de iconos
+import AngularIcon from '../Icons/AngularIcon.astro';
+import AstroIcon from '../Icons/AstroIcon.astro';
+import VueIcon from '../Icons/VueIcon.astro';
+import TsIcon from '../Icons/TsIcon.astro';
+import TailwindIcon from '../Icons/TailwindIcon.astro';
+import JsIcon from '../Icons/JsIcon.astro';
+import HtmlIcon from '../Icons/HtmlIcon.astro';
+import CssIcon from '../Icons/CssIcon.astro';
+import PythonIcon from '../Icons/PythonIcon.astro';
+import DjangoIcon from '../Icons/DjangoIcon.astro';
+import NodeIcon from '../Icons/NodeIcon.astro';
+import ExpressIcon from '../Icons/ExpressIcon.astro';
+import PostgresIcon from '../Icons/PostgresIcon.astro';
+import MysqlIcon from '../Icons/MysqlIcon.astro';
+import PhpIcon from '../Icons/PhpIcon.astro';
+import AwsIcon from '../Icons/AwsIcon.astro';
+import LambdaIcon from '../Icons/LambdaIcon.astro';
+import DynamoIcon from '../Icons/DynamoIcon.astro';
+import GitIcon from '../Icons/GitIcon.astro';
+import GithubIcon from '../Icons/Github.astro';
+
+const frontendSkills = [
+  { title: 'Angular', icon: AngularIcon },
+  { title: 'Vue', icon: VueIcon },
+  { title: 'Astro', icon: AstroIcon },
+  { title: 'TS', icon: TsIcon },
+  { title: 'Tailwind', icon: TailwindIcon },
+  { title: 'JS', icon: JsIcon },
+  { title: 'HTML5', icon: HtmlIcon },
+  { title: 'CSS3', icon: CssIcon },
+];
+
+const backendSkills = [
+  { title: 'Python', icon: PythonIcon },
+  { title: 'Django', icon: DjangoIcon },
+  { title: 'Node.js', icon: NodeIcon },
+  { title: 'Express', icon: ExpressIcon },
+  { title: 'Postgres', icon: PostgresIcon },
+  { title: 'MySQL', icon: MysqlIcon },
+  { title: 'PHP', icon: PhpIcon },
+];
+
+const cloudSkills = [
+  { title: 'AWS', icon: AwsIcon },
+  { title: 'Lambda', icon: LambdaIcon },
+  { title: 'DynamoDB', icon: DynamoIcon },
+  { title: 'Git', icon: GitIcon },
+  { title: 'GitHub', icon: GithubIcon },
+];
+
+// Clase común para las tarjetas
+const cardClass = "bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#252525] rounded-2xl p-8 hover:border-[#137fec]/50 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] group";
+---
+
+<section class="scroll-mt-20 max-w-7xl mx-auto pt-8 pb-12 px-6 md:px-8" id="tech">
+  <div class="flex flex-col mb-8">
+    <h2 class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">Especialidad Técnica</h2>
+    <div class="h-1 w-12 bg-[#137fec] mt-4 rounded-full"></div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <article class={cardClass}>
+      <h3 class="text-[#137fec] text-sm font-bold uppercase tracking-widest mb-10 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl">devices</span> Frontend
+      </h3>
+      <div class="grid grid-cols-4 gap-y-10 gap-x-4 text-center">
+        {frontendSkills.map(skill => <SkillItem title={skill.title} icon={skill.icon} />)}
+      </div>
+    </article>
+
+    <article class={cardClass}>
+      <h3 class="text-[#137fec] text-sm font-bold uppercase tracking-widest mb-10 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl">dns</span> Backend & DB
+      </h3>
+      <div class="grid grid-cols-4 gap-y-10 gap-x-4 text-center">
+        {backendSkills.map(skill => <SkillItem title={skill.title} icon={skill.icon} />)}
+      </div>
+    </article>
+
+    <article class={cardClass}>
+      <h3 class="text-[#137fec] text-sm font-bold uppercase tracking-widest mb-10 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl">construction</span> Cloud & Tools
+      </h3>
+      <div class="grid grid-cols-3 gap-y-10 gap-x-4 text-center">
+        {cloudSkills.map(skill => <SkillItem title={skill.title} icon={skill.icon} />)}
+      </div>
+    </article>
+
+  </div>
+</section>

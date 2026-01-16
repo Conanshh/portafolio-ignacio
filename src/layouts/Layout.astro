@@ -1,0 +1,73 @@
+---
+interface Props {
+    title: string;
+    description?: string; 
+}
+
+const { 
+    title, 
+    description = "Ingeniero Civil en Computación de la Universidad de Chile. Desarrollador de Software Full Stack especializado en Backend, Python, Node.js y AWS." 
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es" class="dark"> <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        
+        <meta name="keywords" content="Ignacio Fuentes, Desarrollador de Software, Backend, Desarrollador Web, Universidad de Chile, Full Stack, Python, AWS, Angular, Express, Node.js, Chile" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        
+        <title>{title}</title>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    </head>
+    
+    <body class="bg-white dark:bg-[#000000] text-slate-900 dark:text-slate-100 selection:bg-[#137fec]/30 transition-colors duration-300">
+        <slot /> </body>
+</html>
+
+<style is:global>
+  /* En Tailwind v4, esto importa TODO (base, components y utilities) */
+  @import "tailwindcss";
+
+  /* Configuración de tu Azul Eléctrico y Tema usando variables CSS */
+  @theme {
+    --color-primary: #137fec;
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  :root {
+    --primary: #137fec;
+  }
+
+  html { 
+    scroll-behavior: smooth; 
+  }
+  
+  body { 
+    font-family: var(--font-sans); 
+  }
+
+  .project-badge {
+    @apply bg-slate-100 dark:bg-black text-[--color-primary] border border-[--color-primary]/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded;
+  }
+
+  /* Scrollbar pro */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { 
+    background: #222; 
+    border-radius: 10px; 
+  }
+
+  html {
+  scroll-behavior: smooth;
+  }
+</style>
