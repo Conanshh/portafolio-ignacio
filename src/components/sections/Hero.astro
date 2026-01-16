@@ -3,6 +3,8 @@ import { personalInfo } from '../../data/portafolio-data';
 import SocialButton from '../ui/SocialButton.astro';
 import LinkedIn from '../Icons/LinkedIn.astro';
 import Github from '../Icons/Github.astro';
+import Download from '../Icons/Download.astro';
+import Rocket from '../Icons/Rocket.astro';
 ---
 
 <section 
@@ -42,13 +44,13 @@ import Github from '../Icons/Github.astro';
 
       <div class="flex flex-wrap items-center gap-4 w-full">
         <a href="#projects" class="h-14 px-8 flex items-center justify-center gap-3 rounded-2xl bg-[#137fec] text-white font-bold uppercase text-xs tracking-widest transition-all hover:scale-105 shadow-xl shadow-[#137fec]/20 active:scale-95">
-          <span class="material-symbols-outlined text-xl">rocket_launch</span>
-          Ver Proyectos
+          <Rocket class="w-5 h-5" />
+            Ver Proyectos
         </a>
 
         <a href="/cv-ignacio-fuentes.pdf" download class="h-14 px-8 flex items-center justify-center gap-3 rounded-2xl bg-slate-900 dark:bg-[#1A1A1A] text-white font-bold uppercase text-xs tracking-widest transition-all hover:scale-105 hover:bg-slate-800 shadow-md active:scale-95 border border-slate-700">
-          <span class="material-symbols-outlined text-xl">download</span> 
-          Descargar CV
+          <Download class="w-5 h-5" /> 
+            Descargar CV
         </a>
 
         <div class="flex gap-3">
