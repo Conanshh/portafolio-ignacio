@@ -2,30 +2,36 @@
 import { projects } from '../../data/portafolio-data';
 import ProjectCard from '../ui/ProjectCard.astro';
 
-// Definimos cómo luce un proyecto para TS
 interface Project {
   title: string;
   description: string;
   tags: string[];
   variant: "large" | "small";
   link?: string;
+  github?: string;
+  image?: string;
   isPrivate?: boolean;
 }
 ---
 
-<section class="max-w-7xl mx-auto py-12 px-6 md:px-8" id="projects">
-  <h2 class="text-3xl font-bold dark:text-white mb-10">Proyectos Destacados</h2>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<section 
+  class="max-w-7xl mx-auto pt-24 pb-12 px-6 md:px-8 scroll-mt-4" 
+  id="projects"
+>
+  <h2 class="text-3xl font-bold dark:text-white mb-10 tracking-tight">Proyectos Destacados</h2>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
     {
-      (projects as Project[]).map((p) => (
-        <ProjectCard 
-          title={p.title}
-          description={p.description}
-          tags={p.tags}
-          link={p.link}
-          isPrivate={p.isPrivate}
-          variant={p.variant} 
-        />
+      (projects as Project[]).map((p, index) => (
+        <div class={`
+          flex flex-col
+          ${p.variant === 'large' ? 'lg:col-span-8' : 'lg:col-span-4'}
+          ${projects.length === 2 && index === 1 ? 'lg:col-span-4' : ''}
+        `}>
+          <ProjectCard 
+            {...p}
+          />
+        </div>
       ))
     }
   </div>

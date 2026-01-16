@@ -2,41 +2,104 @@
 interface Props {
   title: string;
   description: string;
-  tags: string[]; // Aquí le decimos que es un arreglo de textos
-  link?: string;   // El signo ? significa que es opcional
+  tags: string[];
+  link?: string;
+  github?: string;
   variant: "large" | "small";
   isPrivate?: boolean;
+  image?: string;
 }
 
-const { title, description, tags, link, variant, isPrivate = false } = Astro.props;
+const { title, description, tags, link, github, variant, isPrivate = false, image } = Astro.props;
 const isLarge = variant === "large";
+const hasImage = image && image.trim() !== "";
 ---
+
 <article class:list={[
-  "group relative flex flex-col rounded-3xl overflow-hidden border transition-all duration-200 ease-out will-change-transform hover:-translate-y-2",
-  isLarge ? "md:col-span-2 md:row-span-2 min-h-[500px] bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-xl" 
-          : "p-8 bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl"
+  "group relative flex flex-col rounded-3xl overflow-hidden border transition-all duration-500 ease-out will-change-transform hover:-translate-y-2",
+  isLarge 
+    ? "h-full min-h-[450px] bg-slate-900 border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-xl" 
+    : "p-8 bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl"
 ]}>
-  {isLarge && (
-    <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] group-hover:opacity-10 transition-opacity duration-300 font-mono text-[10px] p-4 overflow-hidden pointer-events-none select-none">
-       {Array(20).fill("await db.deploy(); console.log('system_online'); ")}
+  
+  {hasImage && (
+    <div class="absolute inset-0 z-0">
+      <img 
+        src={image} 
+        alt={title} 
+        class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:blur-md group-hover:opacity-30"
+        onerror="this.parentElement.style.display='none'" 
+      />
+      <div class="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/70"></div>
     </div>
   )}
-  <div class:list={["relative z-10 flex flex-col h-full", isLarge ? "p-8 md:p-12 justify-end bg-gradient-to-t from-white via-white/90 to-transparent dark:from-black dark:via-black/80 to-transparent" : "justify-between"]}>
+
+  <div class:list={[
+    "relative z-10 flex flex-col h-full w-full transition-all duration-500", 
+    isLarge ? "p-8 md:p-12 justify-end" : "justify-between",
+    hasImage ? "opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0" : "opacity-100"
+  ]}>
+    
     <div>
-      <div class="flex flex-wrap gap-2 mb-4">
+      <div class="flex flex-wrap gap-2 mb-6">
         {tags.map(tag => (
-          <span class="px-2 py-1 rounded text-[9px] font-bold uppercase bg-[#137fec]/10 text-[#137fec] border border-[#137fec]/20">{tag}</span>
+          <span class:list={[
+            "px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border transition-colors duration-300",
+            hasImage || isLarge
+              ? "bg-white/10 text-white border-white/20 backdrop-blur-md group-hover:border-[#137fec]/50"
+              : "bg-[#137fec]/10 text-[#137fec] border-[#137fec]/20"
+          ]}>
+            {tag}
+          </span>
         ))}
       </div>
-      <h3 class:list={["font-black mb-3 group-hover:text-[#137fec] transition-colors", isLarge ? "text-3xl md:text-5xl" : "text-xl"]}>{title}</h3>
-      <p class:list={["text-slate-600 dark:text-slate-400", isLarge ? "text-base md:text-lg max-w-xl mb-8" : "text-sm mb-6"]}>{description}</p>
+
+      <h3 class:list={[
+        "font-black mb-3 transition-all duration-300 tracking-tight", 
+        isLarge || hasImage ? "text-3xl md:text-5xl text-white" : "text-xl dark:text-white"
+      ]}>
+        {title}
+      </h3>
+
+      <p class:list={[
+        "leading-relaxed transition-all duration-500",
+        isLarge || hasImage
+          ? "text-slate-300 text-base md:text-lg max-w-xl mb-8" 
+          : "text-slate-600 dark:text-slate-400 text-sm mb-6"
+      ]}>
+        {description}
+      </p>
     </div>
-    <div class="mt-auto">
+
+    <div class="flex items-center gap-6 mt-auto">
       {isPrivate ? (
-        <span class="flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase"><span class="material-symbols-outlined text-sm">lock</span> Acceso Privado</span>
+        <div class="flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined text-sm">lock</span>
+          <span>Proyecto Privado</span>
+        </div>
       ) : (
-        <a href={link} class="text-[#137fec] text-[10px] font-bold uppercase flex items-center gap-2">Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        <div class="flex flex-wrap gap-6">
+          {link && (
+            <a href={link} target="_blank" class="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 text-white hover:text-[#4facfe] transition-all hover:scale-110">
+              <span class="material-symbols-outlined text-xl text-[#137fec]">terminal</span> 
+              Live Demo
+            </a>
+          )}
+          {github && (
+            <a href={github} target="_blank" class="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 text-white/70 hover:text-white transition-all hover:scale-110">
+              <span class="material-symbols-outlined text-xl">code</span> 
+              Repo
+            </a>
+          )}
+        </div>
       )}
     </div>
   </div>
+
+  {hasImage && (
+    <div class="absolute top-8 left-8 z-20 group-hover:opacity-0 transition-opacity duration-300 flex gap-1.5">
+      <div class="w-2 h-2 rounded-full bg-[#137fec] shadow-[0_0_10px_#137fec]"></div>
+      <div class="w-2 h-2 rounded-full bg-[#137fec]/40"></div>
+    </div>
+  )}
 </article>
