@@ -1,5 +1,4 @@
 ---
-// src/components/ui/ProjectCard.astro
 interface Props {
   title: string;
   description: string;
@@ -9,7 +8,7 @@ interface Props {
   variant: "large" | "small";
   isPrivate?: boolean;
   image?: string;
-  class?: string; // <--- Agregado para soportar el h-full externo
+  class?: string; 
 }
 
 const { title, description, tags, link, github, variant, isPrivate = false, image, class: className } = Astro.props;
@@ -18,11 +17,11 @@ const hasImage = image && image.trim() !== "";
 ---
 
 <article class:list={[
-  "group relative flex flex-col rounded-3xl overflow-hidden border transition-all duration-500 ease-out will-change-transform hover:-translate-y-2",
+  "group relative flex flex-col rounded-3xl overflow-hidden border-2 transition-all duration-500 ease-out will-change-transform hover:-translate-y-2",
   isLarge 
-    ? "h-full min-h-[450px] bg-slate-900 border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-xl" 
-    : "bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl",
-  className // <--- Importante para aplicar h-full desde el padre
+    ? "h-full min-h-[450px] bg-slate-900 border-slate-800 dark:border-white/20 hover:border-[#137fec] shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:shadow-[#137fec]/20" 
+    : "bg-white dark:bg-[#141414] border-slate-200 dark:border-white/20 hover:border-[#137fec] shadow-md hover:shadow-[0_0_20px_rgba(19,127,236,0.3)]",
+  className
 ]}>
   
   {hasImage && (
@@ -39,7 +38,7 @@ const hasImage = image && image.trim() !== "";
 
   <div class:list={[
     "relative z-10 flex flex-col h-full w-full transition-all duration-500 flex-1", 
-    isLarge ? "p-8 md:p-12 justify-end" : "p-8 justify-between", // Movimos el padding de "small" aquí
+    isLarge ? "p-8 md:p-12 justify-end" : "p-8 justify-between", 
     hasImage ? "opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0" : "opacity-100"
   ]}>
     

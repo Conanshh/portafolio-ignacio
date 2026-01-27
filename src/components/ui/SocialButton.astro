@@ -11,6 +11,7 @@ const { href, ariaLabel, title } = Astro.props;
   target="_blank" 
   aria-label={ariaLabel} 
   title={title}
-  class="w-14 h-14 flex items-center justify-center rounded-2xl border border-slate-200 dark:border-[#252525] bg-white dark:bg-[#141414] text-slate-400 hover:text-[#137fec] hover:border-[#137fec] transition-all duration-500 ease-out hover:scale-110 active:scale-95 group will-change-transform shadow-sm hover:shadow-lg"
+  class="w-14 h-14 flex items-center justify-center rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-white dark:bg-[#141414] text-slate-400 hover:text-[#137fec] hover:border-[#137fec] transition-all duration-500 ease-out hover:scale-110 active:scale-95 group will-change-transform shadow-sm hover:shadow-[0_0_20px_rgba(19,127,236,0.3)]"
 >
-  <slot /> </a>
+  <slot /> 
+</a>

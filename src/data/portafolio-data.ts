@@ -35,9 +35,9 @@ export const experiences = [
 export const projects = [
   {
     title: "EnergyCalc Chile",
-    description: "Plataforma Full Stack para el cálculo de consumo eléctrico residencial. Incluye scraping automatizado de datos de la SEC y una interfaz dinámica en Angular.",
-    tags: ["Angular", "Node.js", "PostgreSQL", "Puppeteer"],
-    link: "https://energy-calc-chile-103r03bhw-conanshhs-projects.vercel.app/",
+    description: "Simulador de consumo eléctrico que proyecta el gasto mensual por dispositivo. Utiliza web scraping para obtener tarifas actualizadas por comuna, permitiendo visualizar el impacto real en la boleta según el pliego tarifario vigente.",
+    tags: ["Angular", "Node.js", "PostgreSQL", "Puppeteer", "TypeScript"],
+    link: "https://energy-calc-chile.vercel.app/",
     github: "https://github.com/Conanshh/energy-calc-chile",
     image: "/projects/proyecto-calculadora.webp", 
     variant: "large"

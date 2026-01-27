@@ -1,11 +1,11 @@
 ---
-// SkillItem.astro
 const { title, icon: Icon } = Astro.props;
 ---
 
-<div class="flex flex-col items-center gap-3 group/item">
-  <Icon class="w-10 h-10 transition-all duration-500 group-hover/item:scale-125" />
-  <span class="text-[10px] text-slate-500 group-hover/item:text-[#137fec] font-bold uppercase tracking-tighter transition-colors duration-500">
+<div class="flex flex-col items-center gap-3 group/item relative">
+  <Icon class="w-10 h-10 text-slate-500 transition-all duration-500 group-hover/item:scale-125 group-hover/item:text-[#137fec] group-hover/item:drop-shadow-[0_0_10px_rgba(19,127,236,0.9)]" />
+  
+  <span class="text-[10px] text-slate-500 dark:text-slate-400 font-black uppercase tracking-widest transition-all duration-500 px-2 py-0.5 rounded group-hover/item:text-white group-hover/item:bg-[#137fec]/30">
     {title}
   </span>
 </div>
