@@ -43,6 +43,15 @@ export const projects = [
     variant: "large"
   },
   {
+    title: "RedWatch",
+    description: "Sistema de monitoreo en tiempo real para el transporte público (Red). Incluye un bot de Telegram (@redwatch1bot) para alertas automáticas y un dashboard web con actualización en vivo mediante Web Workers.",
+    tags: ["React", "FastAPI", "Astro", "PostgreSQL", "Telegram Bot API"],
+    link: "https://redwatch-tau.vercel.app/",
+    github: "https://github.com/Conanshh/RedWatch",
+    image: "/projects/redwatch.webp", 
+    variant: "small"
+  },
+  {
     title: "Rehabilitación COANIQUEM",
     description: "Software de rehabilitación motriz desarrollado en Unity. Utiliza hardware (Joycons) para gamificar procesos terapéuticos pediátricos.",
     tags: ["C#", "Unity", "Game Dev"],

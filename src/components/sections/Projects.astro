@@ -1,4 +1,5 @@
 ---
+// src/components/sections/Projects.astro
 import { projects } from '../../data/portafolio-data';
 import ProjectCard from '../ui/ProjectCard.astro';
 
@@ -19,20 +20,32 @@ interface Project {
   id="projects"
 >
   <h2 class="text-3xl font-bold dark:text-white mb-10 tracking-tight">Proyectos Destacados</h2>
-  
+    
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
     {
-      (projects as Project[]).map((p, index) => (
-        <div class={`
-          flex flex-col
-          ${p.variant === 'large' ? 'lg:col-span-8' : 'lg:col-span-4'}
-          ${projects.length === 2 && index === 1 ? 'lg:col-span-4' : ''}
-        `}>
-          <ProjectCard 
-            {...p}
-          />
-        </div>
-      ))
+      (projects as Project[]).map((p) => {
+        let columnSpan = "lg:col-span-4"; // Base: 3 columnas
+        
+        // 1. Si es marcado como 'large', siempre ocupa todo el ancho
+        if (p.variant === 'large') {
+          columnSpan = "lg:col-span-12";
+        } 
+        // 2. Lógica de auto-ajuste:
+        // Si hay 3 proyectos en total (1 grande + 2 chicos) 
+        // O si el número total de proyectos es par (2, 4, 6...)
+        else if (projects.length === 3 || projects.length % 2 === 0) {
+          columnSpan = "lg:col-span-6"; // Se ven de a dos para no dejar huecos
+        }
+
+        return (
+          <div class={`flex flex-col ${columnSpan}`}>
+            <ProjectCard 
+              {...p} 
+              class="h-full w-full" 
+            />
+          </div>
+        )
+      })
     }
   </div>
 </section>

@@ -1,4 +1,5 @@
 ---
+// src/components/ui/ProjectCard.astro
 interface Props {
   title: string;
   description: string;
@@ -8,9 +9,10 @@ interface Props {
   variant: "large" | "small";
   isPrivate?: boolean;
   image?: string;
+  class?: string; // <--- Agregado para soportar el h-full externo
 }
 
-const { title, description, tags, link, github, variant, isPrivate = false, image } = Astro.props;
+const { title, description, tags, link, github, variant, isPrivate = false, image, class: className } = Astro.props;
 const isLarge = variant === "large";
 const hasImage = image && image.trim() !== "";
 ---
@@ -19,7 +21,8 @@ const hasImage = image && image.trim() !== "";
   "group relative flex flex-col rounded-3xl overflow-hidden border transition-all duration-500 ease-out will-change-transform hover:-translate-y-2",
   isLarge 
     ? "h-full min-h-[450px] bg-slate-900 border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-xl" 
-    : "p-8 bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl"
+    : "bg-white dark:bg-[#141414] border-slate-200 dark:border-[#252525] hover:border-[#137fec]/50 shadow-md hover:shadow-xl",
+  className // <--- Importante para aplicar h-full desde el padre
 ]}>
   
   {hasImage && (
@@ -35,13 +38,12 @@ const hasImage = image && image.trim() !== "";
   )}
 
   <div class:list={[
-    "relative z-10 flex flex-col h-full w-full transition-all duration-500", 
-    isLarge ? "p-8 md:p-12 justify-end" : "justify-between",
+    "relative z-10 flex flex-col h-full w-full transition-all duration-500 flex-1", 
+    isLarge ? "p-8 md:p-12 justify-end" : "p-8 justify-between", // Movimos el padding de "small" aquí
     hasImage ? "opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0" : "opacity-100"
   ]}>
     
-    <div>
-      <div class="flex flex-wrap gap-2 mb-6">
+    <div class="flex-1"> <div class="flex flex-wrap gap-2 mb-6">
         {tags.map(tag => (
           <span class:list={[
             "px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border transition-colors duration-300",
@@ -71,7 +73,7 @@ const hasImage = image && image.trim() !== "";
       </p>
     </div>
 
-    <div class="flex items-center gap-6 mt-auto">
+    <div class="flex items-center gap-6 mt-auto pt-4">
       {isPrivate ? (
         <div class="flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
           <span class="material-symbols-outlined text-sm">lock</span>
@@ -80,13 +82,19 @@ const hasImage = image && image.trim() !== "";
       ) : (
         <div class="flex flex-wrap gap-6">
           {link && (
-            <a href={link} target="_blank" class="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 text-white hover:text-[#4facfe] transition-all hover:scale-110">
+            <a href={link} target="_blank" class:list={[
+              "text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 transition-all hover:scale-110",
+              isLarge || hasImage ? "text-white hover:text-[#4facfe]" : "text-slate-900 dark:text-white hover:text-[#137fec]"
+            ]}>
               <span class="material-symbols-outlined text-xl text-[#137fec]">terminal</span> 
               Live Demo
             </a>
           )}
           {github && (
-            <a href={github} target="_blank" class="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 text-white/70 hover:text-white transition-all hover:scale-110">
+            <a href={github} target="_blank" class:list={[
+              "text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 transition-all hover:scale-110",
+              isLarge || hasImage ? "text-white/70 hover:text-white" : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            ]}>
               <span class="material-symbols-outlined text-xl">code</span> 
               Repo
             </a>
